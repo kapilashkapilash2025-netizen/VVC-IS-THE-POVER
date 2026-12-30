@@ -1,0 +1,61 @@
+/* Version 3.0: a shorter home page, language switch and phone tab bar. */
+.section { padding: 72px 0; }
+.hero-section { min-height: 0; }
+.hero-section .hero-container { padding-block: 56px 92px; }
+.scroll-indicator { display: none; }
+
+/* Announcements and achievements */
+.highlights-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.section.highlights-section { padding-bottom: 24px; }
+.highlight-panel.official-notices-section, .highlight-panel.achievement-home-section { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 26px; background: #fff; border: 1px solid #eadcdc; border-radius: 18px; box-shadow: var(--shadow-small); }
+.highlight-panel h2 { margin: 6px 0 0; font-size: 26px; color: #2e2526; }
+.highlight-panel > div { flex: 1; min-width: 0; }
+.highlight-panel .official-empty, .highlight-panel .achievement-empty { margin: 0; padding: 22px; border: 1px dashed #eadcdc; border-radius: 12px; background: #faf6f4; box-shadow: none; min-height: 0; text-align: center; }
+.highlight-link { font-weight: 800; color: #8b2e2e; }
+.highlight-link::after { content: " →"; }
+.empty-state { padding: 34px 20px; min-height: 0; }
+
+/* Language button */
+.lang-toggle { flex: none; cursor: pointer; padding: 8px 12px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.5); background: transparent; color: #fff; font: 700 13px "Noto Sans Tamil", "Lato", sans-serif; }
+.lang-toggle:hover { background: rgba(255, 255, 255, 0.14); }
+html[lang="ta"] body { font-family: "Noto Sans Tamil", "Lato", sans-serif; }
+html[lang="ta"] .hero-content h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.35; letter-spacing: 0; }
+html[lang="ta"] .section h2, html[lang="ta"] .highlight-panel h2 { line-height: 1.4; letter-spacing: 0; }
+html[lang="ta"] .site-header .navigation-link { padding-inline: 8px; font-size: 12px; }
+
+/* Phone tab bar */
+.tab-bar { display: none; }
+@media (max-width: 900px) {
+  .highlights-grid { grid-template-columns: 1fr; }
+  .section { padding: 52px 0; }
+}
+@media (max-width: 700px) {
+  body:has(.tab-bar) { padding-bottom: 66px; }
+  .tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 900; inset: auto 0 0 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: #5a1c1f; border-top: 3px solid #f2c94c; }
+  .tab-bar a { display: grid; justify-items: center; gap: 2px; color: #fff; font-size: 11px; font-weight: 700; }
+  .tab-bar span { font-size: 18px; }
+}
+
+/* Room for the school name in the header */
+.site-header .brand-details { min-width: 0; }
+.site-header .brand-details h1 { white-space: normal; overflow: visible; text-overflow: clip; font-size: 15px; line-height: 1.25; }
+.site-header .brand-short-name { display: none; }
+.announcement-right .lang-toggle { padding: 3px 10px; font-size: 12px; }
+@media (min-width: 1101px) {
+  .site-header .navigation-container { width: min(1360px, calc(100% - 32px)); gap: 12px; }
+  .site-header .navigation-link { padding-inline: 8px; font-size: 12px; white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  body:not(.notices-page):not(.achievement-page) .site-header .brand-details { display: none; }
+}
+@media (max-width: 700px) {
+  .tab-bar a { font-size: 10px; min-width: 0; text-align: center; overflow-wrap: anywhere; line-height: 1.3; }
+  .notices-page .site-header .navigation-container { flex-wrap: wrap; height: auto; padding-block: 10px; }
+  .notices-page .site-header .main-navigation { flex-wrap: wrap; width: 100%; }
+}
+
+/* The second crest card hung off the edge of the page */
+.about-logo-card { display: none; }
+
+/* The hero holds only the school's own message */
+.hero-section .hero-container { grid-template-columns: 1fr; }

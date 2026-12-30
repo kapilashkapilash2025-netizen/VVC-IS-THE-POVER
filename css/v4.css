@@ -1,0 +1,93 @@
+/* Version 4.0 UI: light header, crest hero, line icons and airy cards. */
+:root { --ink: #2a1a1c; --cream: #fbf7f2; --line: #efe3da; --card-shadow: 0 1px 2px rgba(74, 23, 27, 0.05), 0 14px 40px rgba(74, 23, 27, 0.08); }
+body { background: var(--cream); }
+.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Light header on every page */
+html body header.site-header { background: rgba(255, 255, 255, 0.96) !important; backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); box-shadow: 0 6px 24px rgba(74, 23, 27, 0.06); }
+body .site-header .brand-details h1, body .site-header .school-brand h1 { color: var(--ink); }
+body .site-header .brand-details p, body .site-header .school-brand p { color: #8b2e2e; }
+body .site-header .navigation-link, body .site-header .main-navigation a { color: #4f4244; border-radius: 999px; }
+body .site-header .navigation-link:hover, body .site-header .main-navigation a:hover { color: #8b2e2e; background: #f8ecec; }
+body .site-header .navigation-link.active, body .site-header .main-navigation a.active, body .site-header .main-navigation a[aria-current="page"] { color: #fff; background: #8b2e2e; }
+body .site-header .notification-button { border-radius: 999px; }
+body .site-header .admin-button { border-radius: 999px; color: #8b2e2e; background: transparent; border: 1px solid #d9bcbc; }
+body .site-header .mobile-navigation-button { background: #8b2e2e; }
+body .site-header .lang-toggle { color: #8b2e2e; border-color: #d9bcbc; }
+
+/* Hero */
+.hero-section .hero-image { background: radial-gradient(60% 80% at 82% 42%, rgba(242, 201, 76, 0.28), transparent 70%), linear-gradient(135deg, #7d2529 0%, #56181d 55%, #330d11 100%); }
+.hero-section .hero-overlay { display: block; background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.5px); background-size: 22px 22px; }
+.hero-section .hero-container { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; padding-block: 72px 128px; }
+.hero-content h2 { letter-spacing: -0.02em; }
+.hero-actions > a { border-radius: 999px; }
+.hero-crest { position: relative; z-index: 2; margin: 0; display: grid; justify-items: center; gap: 22px; }
+.crest-ring { display: grid; place-items: center; width: min(320px, 70vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(242, 201, 76, 0.45); box-shadow: 0 0 0 22px rgba(255, 255, 255, 0.04), 0 0 0 46px rgba(255, 255, 255, 0.025); }
+.crest-ring img { width: 80%; height: 80%; object-fit: contain; background: #fff; border-radius: 50%; padding: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.hero-crest figcaption { color: #f2c94c; font-size: 18px; font-weight: 700; font-family: "Noto Sans Tamil", sans-serif; }
+
+/* Quick access: four separate cards */
+.quick-access-section { margin-top: -64px; }
+.quick-access-grid { gap: 18px; background: none; box-shadow: none; border: 0; overflow: visible; }
+.quick-access-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--card-shadow); transition: transform 0.2s ease, border-color 0.2s ease; }
+.quick-access-card:hover { transform: translateY(-5px); border-color: #e0b32e; }
+.quick-access-icon, .academic-icon, .contact-icon { display: grid; place-items: center; color: #8b2e2e; background: #fbeeee; border-radius: 14px; }
+
+/* Section rhythm and headings */
+.section-kicker, .achievement-kicker { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #fbeeee; color: #8b2e2e; letter-spacing: 0.08em; }
+.title-line { display: none; }
+.section h2 { letter-spacing: -0.01em; color: var(--ink); }
+.highlight-panel.official-notices-section, .highlight-panel.achievement-home-section { border-radius: 24px; border-color: var(--line); box-shadow: var(--card-shadow); border-top: 4px solid #8b2e2e; }
+.highlight-panel.achievement-home-section { border-top-color: #e0b32e; }
+.highlight-panel header { display: grid; justify-items: start; gap: 6px; }
+
+/* About */
+.about-image-main { background: radial-gradient(circle at 50% 40%, #7d2529, #3d1216); border-radius: 28px; box-shadow: var(--card-shadow); }
+.about-image-main::before, .about-image-main::after { display: none; }
+.about-experience { border-radius: 20px; }
+.value-card { background: #fff; border-radius: 18px; }
+
+/* Principal message */
+.principal-section { background: linear-gradient(135deg, #56181d, #330d11); }
+.principal-content blockquote { font-family: "Lato", "Noto Sans Tamil", sans-serif; font-weight: 700; }
+
+/* Academic stages */
+.academics-section { background: #fff; }
+.academic-card, .academic-card.featured-academic { background: var(--cream); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; box-shadow: none; border-top: 4px solid #8b2e2e; }
+.academic-card:nth-child(even) { border-top-color: #e0b32e; }
+.academic-card.featured-academic h3 { color: var(--ink); }
+.academic-card.featured-academic p { color: var(--text); }
+.academic-card.featured-academic > span { color: #8b2e2e; }
+.academic-card:hover { transform: translateY(-5px); box-shadow: var(--card-shadow); }
+.academic-number { opacity: 0.6; }
+
+/* Updates, gallery, contact */
+.filter-button { border-radius: 999px; }
+.empty-state { border: 1px dashed #dcc9bd; border-radius: 22px; background: #fff; }
+.contact-item { border-radius: 18px; background: #fff; }
+.contact-map { border-radius: 24px; overflow: hidden; box-shadow: var(--card-shadow); }
+.site-footer { border-top: 4px solid #e0b32e; }
+
+.tab-bar .i { width: 20px; height: 20px; }
+
+@media (max-width: 900px) {
+  .hero-section .hero-container { grid-template-columns: 1fr; }
+  .hero-crest { order: -1; gap: 12px; }
+  .crest-ring { width: 150px; box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.04); }
+  .crest-ring img { padding: 7px; }
+  .hero-crest figcaption { font-size: 14px; }
+  .hero-section .hero-container { padding-block: 34px 96px; gap: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .quick-access-card, .academic-card { transition: none; } }
+
+/* The achievements and notices pages have stronger rules of their own */
+html body.achievement-page header.site-header, html body.notices-page header.site-header { background: #fff !important; }
+html body.achievement-page .site-header .school-brand h1, html body.notices-page .site-header .brand-details h1 { color: var(--ink); }
+html body.achievement-page .site-header .school-brand p { color: #8b2e2e; }
+html body.achievement-page .site-header .main-navigation a, html body.notices-page .site-header .main-navigation a { color: #4f4244; border-radius: 999px; }
+html body.achievement-page .site-header .main-navigation a.active, html body.notices-page .site-header .main-navigation a[aria-current="page"] { color: #fff; background: #8b2e2e; border: 0; }
+html body .site-header .lang-toggle { color: #8b2e2e; border-color: #d9bcbc; border-radius: 999px; }
+
+/* Labels that sit on dark panels */
+.principal-section .section-kicker, .achievement-hero .achievement-kicker, .notices-page-header .section-kicker { background: rgba(255, 255, 255, 0.1); color: #f2c94c; }
+.academic-card h3 { font-family: "Lato", "Noto Sans Tamil", sans-serif; }

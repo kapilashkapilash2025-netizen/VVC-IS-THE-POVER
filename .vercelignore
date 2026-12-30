@@ -1,0 +1,6 @@
+.git
+.github
+supabase
+*.md
+.vercel
+.env*

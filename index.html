@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="profile-loading">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
 
@@ -36,7 +36,6 @@
   />
 
   <link rel="stylesheet" href="style.css?v=20260718-2" />
-  <link rel="stylesheet" href="css/profile-loader.css" />
   <link rel="stylesheet" href="css/official-notices.css" />
   <link rel="stylesheet" href="css/achievement-wall.css" />
   <link rel="stylesheet" href="css/experience-polish.css" />
@@ -45,25 +44,12 @@
   <link rel="stylesheet" href="css/about-emblem.css" />
   <link rel="stylesheet" href="css/notifications.css?v=20260718-1" />
   <link rel="stylesheet" href="css/theme-v2.css?v=2.0" />
-  <script>try{if(sessionStorage.getItem("vvcOfficialProfileLoaded")==="1")document.documentElement.classList.remove("profile-loading");}catch{}</script>
+  <link rel="stylesheet" href="css/v3.css?v=4.0" />
+  <link rel="stylesheet" href="css/v4.css?v=4.0" />
+  <link rel="manifest" href="manifest.webmanifest" />
 </head>
 
 <body>
-  <!-- Official School Profile loading experience; skipped after the first session visit. -->
-  <div class="page-loader profile-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading the VVC Digital Campus">
-    <div class="profile-loader-glow" aria-hidden="true"></div>
-    <div class="profile-loader-frame" aria-hidden="true"></div>
-    <div class="profile-loader-content">
-      <span class="profile-loader-eyebrow">Official School Profile</span>
-      <div class="profile-loader-logo"><span class="profile-logo-orbit" aria-hidden="true"></span><img src="assets/school-logo-optimized.jpg" alt="Vavuniya Vipulanantha College official crest" width="150" height="150" /></div>
-      <h1>VIPULANANTHA COLLEGE</h1>
-      <p class="profile-loader-motto" lang="ta">கேடில் விழுச்செல்வம் கல்வி</p>
-      <div class="profile-loader-progress" aria-hidden="true"><span id="profileLoaderProgress"></span></div>
-      <div class="profile-loader-status"><strong>Loading Digital Campus...</strong><span id="profileLoaderMessage">Preparing the official school profile</span></div>
-    </div>
-    <span class="profile-loader-corner corner-one" aria-hidden="true"></span><span class="profile-loader-corner corner-two" aria-hidden="true"></span>
-  </div>
-
   <!-- Announcement Bar -->
   <div class="announcement-bar">
     <div class="container announcement-content">
@@ -123,7 +109,6 @@
         <a href="#about" class="navigation-link">About</a>
         <a href="#updates" class="navigation-link">News &amp; Updates</a>
         <a href="achievements.html" class="navigation-link">Achievements</a>
-        <a href="sports.html" class="navigation-link">Sports</a>
         <a href="#gallery" class="navigation-link">Gallery</a>
         <a href="#academics" class="navigation-link">Academics</a>
         <a href="#contact" class="navigation-link">Contact</a>
@@ -210,51 +195,10 @@
           </div>
         </div>
 
-        <aside class="hero-school-card">
-          <div class="hero-card-logo">
-            <img
-              src="assets/school-logo-optimized.jpg"
-              alt="Vavuniya Vipulanantha College crest"
-            />
-          </div>
-
-          <span class="hero-card-label">Official School Profile</span>
-
-          <h3>Vipulanantha College</h3>
-
-          <p lang="ta">
-            கேடில் விழுச்செல்வம் கல்வி
-          </p>
-
-          <div class="hero-card-details">
-            <div>
-              <span>📍</span>
-
-              <p>
-                <small>Location</small>
-                <strong>Pandarikulam, Vavuniya</strong>
-              </p>
-            </div>
-
-            <div>
-              <span>🏫</span>
-
-              <p>
-                <small>School Type</small>
-                <strong>Provincial Mixed School</strong>
-              </p>
-            </div>
-
-            <div>
-              <span>☎</span>
-
-              <p>
-                <small>Telephone</small>
-                <strong>024 222 1988</strong>
-              </p>
-            </div>
-          </div>
-        </aside>
+        <figure class="hero-crest">
+          <span class="crest-ring"><img src="assets/school-logo-optimized.jpg" alt="Vavuniya Vipulanantha College crest" /></span>
+          <figcaption lang="ta">கேடில் விழுச்செல்வம் கல்வி</figcaption>
+        </figure>
       </div>
 
       <a href="#about" class="scroll-indicator">
@@ -267,7 +211,7 @@
     <section class="quick-access-section">
       <div class="container quick-access-grid">
         <a href="notices.html" class="quick-access-card">
-          <div class="quick-access-icon">📢</div>
+          <div class="quick-access-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l8 5V5l-8 5H3Z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></div>
 
           <div>
             <span>Information</span>
@@ -279,7 +223,7 @@
         </a>
 
         <a href="#updates" class="quick-access-card">
-          <div class="quick-access-icon">📅</div>
+          <div class="quick-access-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
 
           <div>
             <span>Activities</span>
@@ -291,7 +235,7 @@
         </a>
 
         <a href="#updates" class="quick-access-card">
-          <div class="quick-access-icon">🏆</div>
+          <div class="quick-access-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v4M8 20h8"/></svg></div>
 
           <div>
             <span>Opportunities</span>
@@ -303,7 +247,7 @@
         </a>
 
         <a href="#gallery" class="quick-access-card">
-          <div class="quick-access-icon">🖼️</div>
+          <div class="quick-access-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></div>
 
           <div>
             <span>School Life</span>
@@ -316,29 +260,19 @@
       </div>
     </section>
 
-    <!-- Official Principal Announcements -->
-    <section class="section official-notices-section" aria-labelledby="official-notices-title">
-      <div class="container">
-        <div class="official-notices-heading">
-          <div>
-            <div class="section-intro"><span class="section-kicker">Principal’s Office</span><span class="title-line"></span></div>
-            <h2 id="official-notices-title">Official Announcements</h2>
-            <p>Verified notices published by the Principal of Vavuniya Vipulanantha College.</p>
-          </div>
-          <a class="primary-button" href="notices.html">View all official notices</a>
-        </div>
-        <div id="officialNoticeHome" class="official-notice-list home-list" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section achievement-home-section" aria-labelledby="achievement-home-title">
-      <div class="container">
-        <div class="achievement-section-heading">
-          <div><span class="achievement-kicker">Celebrating VVC Excellence</span><h2 id="achievement-home-title">Achievement Wall</h2><p>Recognising the dedication and success of our students.</p></div>
-          <a class="primary-button" href="achievements.html">Explore all achievements</a>
-        </div>
-        <div id="achievementHomeFeature" aria-live="polite"></div>
+    <!-- Announcements and achievements -->
+    <section class="section highlights-section">
+      <div class="container highlights-grid">
+        <article class="highlight-panel official-notices-section" aria-labelledby="official-notices-title">
+          <header><span class="section-kicker">Principal’s Office</span><h2 id="official-notices-title">Official Announcements</h2></header>
+          <div id="officialNoticeHome" class="official-notice-list home-list" aria-live="polite"></div>
+          <a class="highlight-link" href="notices.html">View all official notices</a>
+        </article>
+        <article class="highlight-panel achievement-home-section" aria-labelledby="achievement-home-title">
+          <header><span class="section-kicker">Celebrating VVC Excellence</span><h2 id="achievement-home-title">Achievement Wall</h2></header>
+          <div id="achievementHomeFeature" aria-live="polite"></div>
+          <a class="highlight-link" href="achievements.html">Explore all achievements</a>
+        </article>
       </div>
     </section>
 
@@ -542,7 +476,7 @@
         <div class="academic-grid">
           <article class="academic-card">
             <div class="academic-number">01</div>
-            <div class="academic-icon">📘</div>
+            <div class="academic-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H7a2 2 0 0 1-2-2V4ZM5 18a2 2 0 0 1 2-2h11M9 8h5"/></svg></div>
 
             <h3>Primary Education</h3>
             <span>Grades 1–5</span>
@@ -556,7 +490,7 @@
 
           <article class="academic-card featured-academic">
             <div class="academic-number">02</div>
-            <div class="academic-icon">📚</div>
+            <div class="academic-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-9-1v13c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1Zm0 0v13"/></svg></div>
 
             <h3>Junior Secondary</h3>
             <span>Grades 6–9</span>
@@ -569,7 +503,7 @@
 
           <article class="academic-card">
             <div class="academic-number">03</div>
-            <div class="academic-icon">🎓</div>
+            <div class="academic-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c4 3 8 3 12 0v-5M22 9v6"/></svg></div>
 
             <h3>G.C.E. Ordinary Level</h3>
             <span>Grades 10–11</span>
@@ -582,7 +516,7 @@
 
           <article class="academic-card">
             <div class="academic-number">04</div>
-            <div class="academic-icon">🔬</div>
+            <div class="academic-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></svg></div>
 
             <h3>G.C.E. Advanced Level</h3>
             <span>Grades 12–13</span>
@@ -639,33 +573,6 @@
       </div>
     </section>
 
-    <!-- Statistics -->
-    <section class="statistics-section">
-      <div class="statistics-overlay"></div>
-
-      <div class="container statistics-grid">
-        <div class="statistic-card">
-          <strong data-counter="1958">0</strong>
-          <span>Established</span>
-        </div>
-
-        <div class="statistic-card">
-          <strong data-counter="13">0</strong>
-          <span>Grade Levels</span>
-        </div>
-
-        <div class="statistic-card">
-          <strong data-counter="4">0</strong>
-          <span>Educational Stages</span>
-        </div>
-
-        <div class="statistic-card">
-          <strong data-counter="1">0</strong>
-          <span>United School Community</span>
-        </div>
-      </div>
-    </section>
-
     <!-- Contact -->
     <section class="section contact-section" id="contact">
       <div class="container contact-grid">
@@ -689,7 +596,7 @@
               rel="noopener noreferrer"
               class="contact-item"
             >
-              <span class="contact-icon">📍</span>
+              <span class="contact-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
 
               <div>
                 <small>School Address</small>
@@ -701,7 +608,7 @@
             </a>
 
             <a href="tel:+94242221988" class="contact-item">
-              <span class="contact-icon">☎</span>
+              <span class="contact-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 1-2 1C10 21 3 14 3 6c0-1 1-2 2-2Z"/></svg></span>
 
               <div>
                 <small>Telephone</small>
@@ -710,7 +617,7 @@
             </a>
 
             <div class="contact-item">
-              <span class="contact-icon">🏫</span>
+              <span class="contact-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12M2 21h20M10 21v-5h4v5M9 11h6"/></svg></span>
 
               <div>
                 <small>Education Administration</small>
@@ -722,7 +629,7 @@
             </div>
 
             <div class="contact-item">
-              <span class="contact-icon">🕒</span>
+              <span class="contact-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
 
               <div>
                 <small>School Office</small>
@@ -752,24 +659,7 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="school-cta-section">
-      <div class="container school-cta-container">
-        <div>
-          <span>Vavuniya Vipulanantha College</span>
-
-          <h2>
-            Knowledge, Discipline, Unity and Excellence
-          </h2>
-        </div>
-
-        <a href="#updates" class="yellow-button">
-          Explore Latest Updates
-          <span>→</span>
-        </a>
-      </div>
-    </section>
-  </main>
+    </main>
 
   <!-- Footer -->
   <footer class="site-footer">
@@ -806,7 +696,6 @@
         <a href="#about">About the School</a>
         <a href="#academics">Academic Sections</a>
         <a href="#gallery">School Gallery</a>
-        <a href="sports.html">Sports Division</a>
       </div>
 
       <div class="footer-column">
@@ -834,7 +723,7 @@
       </p>
 
       <p>
-        School Digital Information Portal
+        School Digital Information Portal · Version 4.0
       </p>
     </div>
   </footer>
@@ -1429,10 +1318,16 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/cloud-data.js?v=2.0"></script>
-  <script src="js/profile-loader.js?v=20260718-2"></script>
   <script src="script.js?v=2.0"></script>
   <script src="js/official-notices.js?v=20260718-3"></script>
   <script src="js/achievement-wall.js"></script>
   <script src="js/notification-manager.js?v=20260718-2"></script>
+  <nav class="tab-bar" aria-label="Quick navigation">
+    <a href="#home"><span aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7M6 10v10h12V10"/></svg></span>Home</a>
+    <a href="#updates"><span aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg></span>News</a>
+    <a href="#gallery"><span aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></span>Gallery</a>
+    <a href="#contact"><span aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 1-2 1C10 21 3 14 3 6c0-1 1-2 2-2Z"/></svg></span>Contact</a>
+  </nav>
+  <script src="js/i18n.js?v=4.0"></script>
 </body>
 </html>
