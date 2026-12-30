@@ -2,10 +2,18 @@
 
 /** Supabase-backed shared state. Only the publishable key is present in browser code. */
 (() => {
-  const PROJECT_URL = "https://vdzyqwigzehfqrwysqrl.supabase.co";
-  const PUBLISHABLE_KEY = "sb_publishable_pLcvyeWTsBY12HPLrBWcng_H3potGl3";
+  const PROJECT_URL = "https://uiwooeubsxdlnvhcgnpz.supabase.co";
+  const PUBLISHABLE_KEY = "sb_publishable_cntApdqCsDrWXPpXTGDO0w__0OYR3_5";
   const ADMIN_EMAIL = "kapilashkapilash2025@gmail.com";
   const STORAGE_KEYS = { updates: "vvcSchoolUpdates", gallery: "vvcSchoolGallery", notices: "vvcOfficialPrincipalNoticesV1", achievements: "vvcAchievementWallV1" };
+  // Earlier versions saved demonstration items in visitors' browsers; remove them.
+  for (const key of [STORAGE_KEYS.updates, STORAGE_KEYS.gallery]) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || "[]");
+      const real = saved.filter((item) => !/^vvc-(update|gallery)-[1-4]$/.test(item.id));
+      if (real.length !== saved.length) localStorage.setItem(key, JSON.stringify(real));
+    } catch { /* Ignore malformed data. */ }
+  }
   const sdk = window.supabase;
   if (!sdk?.createClient) { console.warn("VVC Cloud is unavailable; device-local fallback remains active."); return; }
   const client = sdk.createClient(PROJECT_URL, PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
@@ -125,9 +133,9 @@
   }
 
   async function react(postId, reaction) {
-    if (reaction) {
-      const { error } = await client.from("vvc_reactions").upsert({ post_id: postId, browser_id: browserId, reaction, updated_at: new Date().toISOString() }, { onConflict: "post_id,browser_id" }); if (error) throw error;
-    } else { const { error } = await client.from("vvc_reactions").delete().eq("post_id", postId).eq("browser_id", browserId); if (error) throw error; }
+    // The database lets a browser change only its own reaction.
+    const { error } = await client.rpc("vvc_set_reaction", { p_post_id: postId, p_browser_id: browserId, p_reaction: reaction });
+    if (error) throw error;
     await syncType("achievements");
   }
   async function submitMessage(postId, name, message) { const { error } = await client.from("vvc_messages").insert({ post_id: postId, display_name: name, message, status: "pending" }); if (error) throw error; }

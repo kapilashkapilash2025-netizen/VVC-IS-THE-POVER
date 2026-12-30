@@ -1,0 +1,17 @@
+.sports-page main { padding-bottom: 72px; }
+.sports-hero { padding: 72px 0; color: #fff; background: linear-gradient(160deg, #8b2e2e 0%, #5a1c1f 60%, #3d1216 100%); }
+.sports-hero h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.15; }
+.sports-hero p { max-width: 620px; margin-top: 12px; }
+.sports-block { margin-top: 48px; }
+.sports-block h2 { color: var(--heading); margin-bottom: 6px; }
+.house-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 20px; }
+.house-card, .sports-panel { padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-large); box-shadow: var(--shadow-small); }
+.house-card { border-top: 6px solid var(--tone); }
+.house-card h3 { color: var(--heading); font-size: 20px; }
+.house-points { margin-top: 10px; color: var(--heading); font-size: 26px; font-weight: 800; }
+.house-bar { height: 10px; margin-top: 12px; background: #f8eeee; border-radius: 9px; overflow: hidden; }
+.house-bar i { display: block; width: 0; height: 100%; background: var(--tone); transition: width 0.8s ease; }
+.house-card.leading { box-shadow: 0 0 0 3px var(--gold-400), var(--shadow-medium); }
+.sports-panel .primary-button { margin-top: 16px; }
+.sports-panel [hidden] { display: none; }
+.sports-hero .section-kicker { color: var(--gold-400); }

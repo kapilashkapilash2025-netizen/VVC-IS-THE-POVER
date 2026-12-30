@@ -1,0 +1,119 @@
+/* Version 2.0: the same colours, shapes and type as the VVC Sports Meet system.
+   Loaded after every other stylesheet. */
+:root {
+  --maroon-950: #3d1216;
+  --maroon-900: #4a171b;
+  --maroon-800: #5a1c1f;
+  --maroon-700: #8b2e2e;
+  --maroon-600: #8b2e2e;
+  --maroon-500: #a83c3c;
+  --gold-400: #f2c94c;
+  --gold-500: #e0b32e;
+  --background: #faf6f4;
+  --border: #eadcdc;
+  --heading: #2e2526;
+  --text: #4f4244;
+  --muted: #75676a;
+  --radius-small: 9px;
+  --radius-medium: 14px;
+  --radius-large: 18px;
+  --shadow-small: 0 1px 2px rgba(96, 30, 35, 0.06), 0 8px 24px rgba(96, 30, 35, 0.07);
+  --shadow-medium: 0 14px 34px rgba(96, 30, 35, 0.16);
+}
+
+body,
+h1, h2, h3, h4,
+.brand-details h1,
+.hero-school-card h3 {
+  font-family: "Lato", "Segoe UI", "Trebuchet MS", "Noto Sans Tamil", sans-serif;
+}
+[lang="ta"] { font-family: "Noto Sans Tamil", sans-serif; }
+
+/* Header styled like the sports system sidebar */
+.site-header {
+  background: linear-gradient(175deg, #8b2e2e 0%, #5a1c1f 100%);
+  border-bottom: 3px solid var(--gold-400);
+}
+.site-header .brand-details h1 { color: #fff; }
+.site-header .brand-details p,
+.site-header .brand-short-name { color: var(--gold-400); }
+.site-header .navigation-link { color: rgba(255, 240, 240, 0.88); padding: 9px 12px; border-radius: 9px; }
+.site-header .navigation-link::after { display: none; }
+.site-header .navigation-link:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.site-header .navigation-link.active { color: #47141a; background: var(--gold-400); }
+.site-header .admin-button { background: transparent; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 9px; }
+.site-header .notification-button { border-radius: 9px; }
+.site-header .mobile-navigation-button { background: rgba(255, 255, 255, 0.12); }
+.site-header .mobile-navigation-button span { background: #fff; }
+@media (min-width: 1101px) {
+  .site-header .main-navigation { gap: 4px; }
+}
+
+/* Buttons and cards */
+.primary-button, .outline-button, .yellow-button, .secondary-button,
+.filter-button, .gallery-view-button, .logout-button { border-radius: 9px; }
+.quick-access-grid,
+.quick-access-card,
+.academic-card,
+.update-card,
+.value-card,
+.contact-item,
+.modal-card { border-radius: var(--radius-large); }
+.academic-card, .update-card, .value-card, .contact-item {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-small);
+}
+
+/* A calmer hero: one gradient and the crest */
+.hero-pattern, .hero-section::before { display: none; }
+.hero-section .hero-image {
+  background: radial-gradient(circle at 80% 40%, rgba(242, 201, 76, 0.22), transparent 45%),
+    linear-gradient(160deg, #8b2e2e 0%, #5a1c1f 60%, #3d1216 100%);
+}
+.hero-section .hero-overlay { background: none; }
+.hero-school-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-large);
+}
+.school-cta-section { background: var(--gold-400); }
+
+.section h2, .hero-content h2, .modal-heading h2, .school-cta-section h2,
+.profile-loader h1, .achievement-page h1, .achievement-page h2 {
+  font-family: "Lato", "Segoe UI", "Trebuchet MS", "Noto Sans Tamil", sans-serif;
+}
+.secondary-button.full-button {
+  margin-top: 8px;
+  min-height: 46px;
+  color: #8b2e2e;
+  background: transparent;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 12px; top: 12px; z-index: 11000; padding: 8px 14px; border-radius: 9px; background: var(--gold-400); color: #47141a; }
+
+/* Headers of the achievements and notices pages */
+.achievement-page .site-header .header-container { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 12px; }
+.achievement-page .site-header .school-brand { display: flex; align-items: center; gap: 12px; }
+.achievement-page .site-header .school-brand img { width: 56px; height: 56px; object-fit: contain; background: #fff; border-radius: 50%; padding: 4px; }
+.achievement-page .site-header .school-brand h1 { color: #fff; font-size: 18px; line-height: 1.2; }
+.achievement-page .site-header .school-brand p { color: var(--gold-400); font-size: 11px; }
+.achievement-page .site-header .main-navigation,
+.notices-page .site-header .main-navigation { position: static; display: flex; gap: 6px; padding: 0; background: none; border: 0; box-shadow: none; }
+.achievement-page .site-header .main-navigation a,
+.notices-page .site-header .main-navigation a { color: #fff; padding: 9px 12px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+.achievement-page .site-header .main-navigation a::after { display: none; }
+.achievement-page .site-header .main-navigation a.active,
+.notices-page .site-header .main-navigation a[aria-current="page"] { color: #47141a; background: var(--gold-400); }
+
+/* Phone menu: it opens on a white panel */
+@media (max-width: 820px) {
+  body:not(.achievement-page):not(.notices-page) .site-header .navigation-link { color: #2e2526; }
+  body:not(.achievement-page):not(.notices-page) .site-header .navigation-link.active { color: #47141a; }
+  body:not(.achievement-page):not(.notices-page) .site-header .navigation-link:hover { background: var(--gold-100); color: #2e2526; }
+  .site-header .admin-button { background: #8b2e2e; border-color: #8b2e2e; }
+}
+
+body.achievement-page header.site-header,
+body.notices-page header.site-header { background: linear-gradient(175deg, #8b2e2e 0%, #5a1c1f 100%) !important; }

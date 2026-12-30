@@ -38,11 +38,30 @@ create policy "VVC admin writes content" on public.vvc_content for all to authen
 drop policy if exists "Public reads reactions" on public.vvc_reactions;
 create policy "Public reads reactions" on public.vvc_reactions for select using (true);
 drop policy if exists "Visitors add reactions" on public.vvc_reactions;
-create policy "Visitors add reactions" on public.vvc_reactions for insert to anon, authenticated with check (true);
 drop policy if exists "Visitors change reactions" on public.vvc_reactions;
-create policy "Visitors change reactions" on public.vvc_reactions for update to anon, authenticated using (true) with check (true);
 drop policy if exists "Visitors remove reactions" on public.vvc_reactions;
-create policy "Visitors remove reactions" on public.vvc_reactions for delete to anon, authenticated using (true);
+
+-- browser_id is the only proof that a reaction is yours, so visitors cannot read it
+-- and can only change reactions through the function below.
+revoke select, insert, update, delete on public.vvc_reactions from anon, authenticated;
+grant select (post_id, reaction, updated_at) on public.vvc_reactions to anon, authenticated;
+
+create or replace function public.vvc_set_reaction(p_post_id text, p_browser_id text, p_reaction text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if char_length(coalesce(p_browser_id, '')) < 16 then
+    raise exception 'Invalid browser id';
+  end if;
+  if p_reaction is null then
+    delete from public.vvc_reactions where post_id = p_post_id and browser_id = p_browser_id;
+  else
+    insert into public.vvc_reactions (post_id, browser_id, reaction, updated_at)
+    values (p_post_id, p_browser_id, p_reaction, now())
+    on conflict (post_id, browser_id) do update set reaction = excluded.reaction, updated_at = now();
+  end if;
+end $$;
+revoke all on function public.vvc_set_reaction(text, text, text) from public;
+grant execute on function public.vvc_set_reaction(text, text, text) to anon, authenticated;
 
 drop policy if exists "Public reads approved messages" on public.vvc_messages;
 create policy "Public reads approved messages" on public.vvc_messages for select

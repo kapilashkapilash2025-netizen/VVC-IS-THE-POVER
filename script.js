@@ -10,75 +10,10 @@ const DEFAULT_SCHOOL_IMAGE =
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
 const SCHOOL_LOGO_IMAGE = "./assets/school-logo-optimized.jpg";
 
-const defaultUpdates = [
-  {
-    id: "vvc-update-1",
-    type: "notice",
-    title: "Welcome to the VVC Digital Information Portal",
-    description:
-      "Students, parents, teachers, alumni and visitors can use this portal to view school notices, events, competitions, invitations and gallery updates.",
-    date: "2026-07-18",
-    image: DEFAULT_SCHOOL_IMAGE,
-    likes: 18
-  },
-  {
-    id: "vvc-update-2",
-    type: "event",
-    title: "School Community Development Programme",
-    description:
-      "Students and parents are invited to participate in the upcoming school community development programme. Additional programme details will be published by the school administration.",
-    date: "2026-07-25",
-    image: DEFAULT_SCHOOL_IMAGE,
-    likes: 27
-  },
-  {
-    id: "vvc-update-3",
-    type: "competition",
-    title: "Inter-School Academic Competition",
-    description:
-      "Eligible students may register through their class teachers. Competition categories, rules and final dates will be announced through the school office.",
-    date: "2026-08-05",
-    image: DEFAULT_SCHOOL_IMAGE,
-    likes: 31
-  },
-  {
-    id: "vvc-update-4",
-    type: "invitation",
-    title: "Parents and Teachers Meeting",
-    description:
-      "Parents are invited to attend the school progress meeting. Teachers will provide information about academic development, attendance and student participation.",
-    date: "2026-08-12",
-    image: DEFAULT_SCHOOL_IMAGE,
-    likes: 22
-  }
-];
+// Nothing is shown until the school publishes it.
+const defaultUpdates = [];
 
-const defaultGallery = [
-  {
-    id: "vvc-gallery-1",
-    title: "Vavuniya Vipulanantha College",
-    category: "School Campus",
-    image: DEFAULT_SCHOOL_IMAGE
-  },
-  {
-    id: "vvc-gallery-2",
-    title: "Official College Crest",
-    category: "School Identity",
-    image: SCHOOL_LOGO_IMAGE
-  },
-  {
-    id: "vvc-gallery-3",
-    title: "Learning and Leadership",
-    category: "Academic",
-    image: DEFAULT_SCHOOL_IMAGE
-  },
-  {
-    id: "vvc-gallery-4",
-    title: "School Community",
-    category: "Community",
-    image: DEFAULT_SCHOOL_IMAGE
-  }
-];
+const defaultGallery = [];
 
 let schoolUpdates = loadArray(
   STORAGE_KEYS.updates,
@@ -88,12 +23,6 @@ let schoolUpdates = loadArray(
 let schoolGallery = loadArray(
   STORAGE_KEYS.gallery,
   defaultGallery
-);
-
-schoolGallery = schoolGallery.map((item) =>
-  item.id === "vvc-gallery-2" && item.image === DEFAULT_SCHOOL_IMAGE
-    ? { ...item, image: SCHOOL_LOGO_IMAGE }
-    : item
 );
 
 let likedUpdates = loadArray(
